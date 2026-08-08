@@ -3,7 +3,7 @@
 # path:   /home/klassiker/Projects/repos/i3/i3_macros.sh
 # author: klassiker [mrdotx]
 # url:    https://github.com/mrdotx/i3
-# date:   2026-07-14T02:00:49+0200
+# date:   2026-08-08T03:26:21+0200
 
 # auth can be something like sudo -A, doas -- or nothing,
 # depending on configuration requirements
@@ -83,9 +83,6 @@ autostart() {
             "${icon_mfp:-$icon_blank}" "󰒍" "nfs \"Public\"")"
         printf "\n%s" \
             "$(i3_table "$table_width" \
-            "${icon_mfs:-$icon_blank}" "󰒍" "nfs \"Share\"")"
-        printf "\n%s" \
-            "$(i3_table "$table_width" \
             "${icon_mfv:-$icon_blank}" "󰒍" "nfs \"Videos\"")"
         printf "\n\n%s" \
             "$(i3_table "$table_width" "header" "start")"
@@ -124,30 +121,28 @@ autostart() {
         && icon_mfp="$icon_marked"
     progress_bar 40
 
-    # mount directory "Share"
-    i3_nfs.sh --mount "Share" \
-        && icon_mfs="$icon_marked"
-    progress_bar 50
-
     # mount directory "Videos"
     i3_nfs.sh --mount "Videos" \
         && icon_mfv="$icon_marked"
-    progress_bar 60
+    progress_bar 50
 
     # start file manager and wait
     ! window_available "ranger:" \
         && open_terminal 1 'ranger' "ranger_cd $HOME/Projects/repos"
-    progress_bar 70
+    progress_bar 60
     wait_for_max 35 "ranger:" 0 \
         && icon_ofm="$icon_marked"
-    progress_bar 80
+    progress_bar 70
 
     # start multiplexer and wait
     ! window_available "tmux" \
         && open_tmux 1 'shell'
-    progress_bar 90
+    progress_bar 80
     wait_for_max 25 "tmux" 0 \
         && icon_om="$icon_marked"
+    progress_bar 90
+
+    # finished
     progress_bar 100 250
 }
 
