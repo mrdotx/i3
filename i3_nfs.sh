@@ -3,7 +3,7 @@
 # path:   /home/klassiker/Projects/repos/i3/i3_nfs.sh
 # author: klassiker [mrdotx]
 # url:    https://github.com/mrdotx/i3
-# date:   2026-07-14T02:00:56+0200
+# date:   2026-08-08T03:21:18+0200
 
 # auth can be something like sudo -A, doas -- or nothing,
 # depending on configuration requirements
@@ -75,8 +75,6 @@ $(i3_table "$table_width" "m" "$(nfs_status Music)" \
     "├─ ~/Music")
 $(i3_table "$table_width" "p" "$(nfs_status Public)" \
     "├─ ~/Public")
-$(i3_table "$table_width" "s" "$(nfs_status Share)" \
-    "├─ ~/Share")
 $(i3_table "$table_width" "v" "$(nfs_status Videos)" \
     "└─ ~/Videos")
 
@@ -85,7 +83,7 @@ $(i3_table "$table_width" "v" "$(nfs_status Videos)" \
 case "$1" in
     --all)
         i3_net_check "$server" \
-            && nfs_toggle "Cloud Desktop Music Public Share Videos"
+            && nfs_toggle "Cloud Desktop Music Public Videos"
         ;;
     --kill)
         i3_notify 1 "$title"
