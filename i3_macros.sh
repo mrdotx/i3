@@ -3,7 +3,7 @@
 # path:   /home/klassiker/Projects/repos/i3/i3_macros.sh
 # author: klassiker [mrdotx]
 # url:    https://github.com/mrdotx/i3
-# date:   2026-08-08T03:26:21+0200
+# date:   2026-08-15T02:16:54+0200
 
 # auth can be something like sudo -A, doas -- or nothing,
 # depending on configuration requirements
@@ -39,8 +39,8 @@ wait_for_max() {
             max_ds=$((max_ds - 1))
     done
 
-    [ "$max_ds" = 0 ] \
-        && return 1
+    [ "$max_ds" -ge 1 ] \
+        || return 1
 
     while [ "$after_ds" -ge 1 ]; do
         sleep .1
