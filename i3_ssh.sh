@@ -3,7 +3,7 @@
 # path:   /home/klassiker/Projects/repos/i3/i3_ssh.sh
 # author: klassiker [mrdotx]
 # url:    https://github.com/mrdotx/i3
-# date:   2026-07-14T02:01:03+0200
+# date:   2026-11-02T05:30:47+0100
 
 # source i3 helper
 . _i3_helper.sh
@@ -15,7 +15,6 @@ $(i3_table "$table_width" "header" "host")
 $(i3_table "$table_width" "m" "󰒍" "m625q")
 $(i3_table "$table_width" "d" "󰇅" "m75q")
 $(i3_table "$table_width" "n" "󰌢" "t14")
-$(i3_table "$table_width" "b" "󰌢" "macbook")
 
 [<b>q</b>]uit, [<b>escape</b>], [<b>return</b>]"
 
